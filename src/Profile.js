@@ -1,35 +1,35 @@
-import profile from './images/photo_2024-03-31_20-36-00.jpg'
-import linkedinIcon from './images/1384014.png';
-import githubIcon from './images/25231.png'
-import "bootstrap/dist/css/bootstrap.css"
-import './Profile.css'
-import downloadimg from './images/532.png'
+import { Link } from 'react-router-dom';
+import './Profile.css';
 
-
-function Profile(){
-  return(
-    <div className='row'>
-        <div className='col-6' style={{height:'400px'}}>
-          <img className='photo'src={profile}></img>
+function Profile() {
+  return (
+    <section className="hero">
+      <div className="terminal">
+        <div className="terminal-bar">
+          <span className="dot red"></span>
+          <span className="dot yellow"></span>
+          <span className="dot green"></span>
+          <span className="terminal-title">whoami.sh</span>
         </div>
-        <div className='col-6' style={{height:'400px'}}>
-          <h1 style={{marginTop:'20%'}}>"Hello, I'm Harsha"</h1>
-          <body>
-            <div class="container">
-              <div class="typed-out">I'm a Software Developer</div>
-            </div>
-            
-            
-          </body>
-          <br></br>
-          <br></br>
-          {/* <img style={{width:'50px',height:'50px',marginRight:'10px'}} src={linkedinIcon}></img><span style={{fontWeight:'500',marginRight:'10px'}}>LinkedIn</span> */}
-          {/* <img style={{width:'50px',height:'50px',marginRight:'10px'}} src={githubIcon}></img><span style={{fontWeight:'500',marginRight:'10px'}}>Github</span> */}
-          <label for='resume'><h3>Here is my CV,</h3></label><button className='download' to='resuem'>Check it out</button>
+        <div className="terminal-body">
+          <p className="terminal-line"><span className="prompt">$</span> whoami</p>
+          <h1 className="hero-name">Vishnu Nandyala</h1>
+          <p className="hero-role">Cybersecurity Student<span className="caret"></span></p>
+          <p className="terminal-line"><span className="prompt">$</span> cat interests.txt</p>
+          <p className="hero-tagline">
+            Interested in <span className="hl">red teaming</span> and getting started in{' '}
+            <span className="hl">penetration testing</span> and{' '}
+            <span className="hl">vulnerability research</span>. Passionate about ethical hacking
+            and always learning new offensive security techniques.
+          </p>
+          <div className="hero-actions">
+            <Link to="/projects" className="btn btn-primary">./view-projects</Link>
+            <Link to="/contact" className="btn btn-ghost">./contact-me</Link>
+          </div>
         </div>
-    </div>
-
-  )
-    
+      </div>
+    </section>
+  );
 }
-export default Profile
+
+export default Profile;
