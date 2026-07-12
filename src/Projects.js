@@ -1,31 +1,56 @@
+// Placeholder projects based on your listed tools/interests — replace with your
+// real project names, descriptions, and links (edit the array below).
+const projects = [
+  {
+    id: 1,
+    title: 'Network Recon & Vulnerability Scan Lab',
+    stack: 'Nmap, Wireshark, Gobuster',
+    info: 'Hands-on lab practicing network reconnaissance and service enumeration — scanning hosts, analyzing captured traffic, and brute-forcing directories on a test target.',
+    link: '',
+  },
+  {
+    id: 2,
+    title: 'Password Cracking Practice',
+    stack: 'John the Ripper, Hydra',
+    info: 'Practiced offline and online password-cracking techniques against sample hashes and login forms in a lab environment to understand common attack methods.',
+    link: '',
+  },
+  {
+    id: 3,
+    title: 'Exploitation Lab with Metasploit',
+    stack: 'Metasploit, Linux',
+    info: 'Explored the Metasploit framework in a controlled lab to understand exploit modules, payloads, and post-exploitation basics.',
+    link: '',
+  },
+];
 
-
-function Projects(){
-    let projects=[{id:1,title:'Brain Tumour Detection',language:'MATLAB',info:"Developed a brain tumour detection system in MATLAB, achieving 95% accuracy and a 40% reduction in analysis time.Utilized image processing and machine learning tools for early diagnosis and treatment planning",link:'http://github.com/02harsha/Brain-Tumour-Detection-using-MATLAB'},
-    {id:2,title:'Chat Bot',language:'Python',info:'Crafted an engaging conversational chatbot using Python, harnessing the power of natural language processing (NLP) libraries to foster dynamic interactions and deliver personalized responses. Employed machine learning algorithms to continually enhance understanding of user queries, ensuring accurate and insightful responses',link:'https://github.com/02harsha/chat-bot'},
-    {id:3,title:'Voice Assistant app',language:'Python',info:'Crafted a Python voice assistant leveraging speech recognition and text-to-speech functionalities to facilitate web browsing, Wikipedia queries, and website navigation. Emphasized robust error handling and modular architecture for streamlined maintenance',link:'https://github.com/02harsha/Voice-assistant-app'},
-    {id:4,title:'Multi Lingual Text Analysis translation system',language:'Python,ChatGPT API',info:'Created a language detection and translation model using Python and the ChatGPT API. This model can identify the language of entered text and translate it into the desired language based on prompts',link:'https://github.com/02harsha/Multilingual-Text-Analysis-and-Translation-System'}]
-    return(
-        <div className="row">
-            <hr></hr>
-            <h1 style={{marginLeft:'40px'}}>My Projects</h1>
-            {projects.map(project=>(
-                <div key={project.id} className="card" style={{width: '18rem', margin:'40px'}}>
-                    <div className="card-body">
-                        <h4 className="card-title" style={{color:'orange'}}>{project.title}</h4>
-                        <h6 className="card-subtitle mb-3 text-muted">{project.language}</h6>
-                        <p className="card-text">{project.info}</p>
-                        <a href={project.link} className="card-link" style={{textDecoration:'none'}}>Project Link</a>
-                    </div>
-                </div>
-            ))
-                
-            }
-            
-        </div>
-        
-    
-    )
-    
+function Projects() {
+  return (
+    <section className="section">
+      <h1 className="section-title">projects</h1>
+      <p className="section-subtitle">
+        A few areas I've been practicing in as I build toward penetration testing.
+      </p>
+      <div className="projects-grid">
+        {projects.map((project) => (
+          <div key={project.id} className="project-card">
+            <h3 className="project-title">{project.title}</h3>
+            <p className="project-stack">{project.stack}</p>
+            <p className="project-desc">{project.info}</p>
+            {project.link ? (
+              <a href={project.link} className="project-link">
+                view project &rarr;
+              </a>
+            ) : null}
+          </div>
+        ))}
+      </div>
+      <p className="projects-note">
+        # TODO: swap these placeholders for your real projects (title, tools, description,
+        repo/demo link) in src/Projects.js
+      </p>
+    </section>
+  );
 }
-export default Projects
+
+export default Projects;

@@ -1,32 +1,44 @@
-import github from './images/25231.png'
-import phone from './images/455705.png'
-import linkedin from './images/1384014.png'
-import mail from './images/3178158.png'
+const contacts = [
+  {
+    id: 1,
+    label: 'email',
+    value: 'vishnunandyala52@gmail.com',
+    href: 'mailto:vishnunandyala52@gmail.com',
+    icon: '@',
+  },
+  {
+    id: 2,
+    label: 'linkedin',
+    value: 'linkedin.com/in/vishnunandyala52',
+    href: 'https://www.linkedin.com/in/vishnunandyala52',
+    icon: 'in',
+  },
+];
 
-function Contactme(){
-    return(
-       
-        <div className='contact-info'>
-            <hr></hr>
-            <br></br>
-            <h1 style={{marginLeft:'30px'}}> Contact Me</h1>
-            <img style={{width:'30px',height:'30px',marginLeft:'150px',marginRight:'10px'}}src={phone}></img><span>+91 7989880682</span>
-            <img style={{width:'30px',height:'30px',margin:'10px'}}src={mail}></img><span>bharshavardhan484@gmail.com</span>
-            <img style={{width:'30px',height:'30px',margin:'10px'}}src={linkedin}></img><a style={{textDecoration:'none',color:'black'}} href='http://www.linkedin.com/in/harshavardhan02'><span>LinkedIn</span></a>
-            <img style={{width:'30px',height:'30px',margin:'10px'}}src={github} ></img><a style={{textDecoration:'none',color:'black'}} href='http://www.github.com/02harsha'><span>Github</span></a>
-            <br></br>
-            <br></br>
-            <div className='Quries' style={{marginLeft:'150px'}}>
-                <h3>For any Quries:</h3>
-                <textarea placeholder='Start writing here...' style={{height:'200px',width:'700px',borderRadius:'10px'}}></textarea>
-                <br></br>
-                
-                <button className='btn btn-primary' >Send</button>
-            </div>
-        </div>
-        
-        
-    )
-    
+function Contactme() {
+  return (
+    <section className="section">
+      <h1 className="section-title">contact</h1>
+      <p className="section-subtitle">Feel free to reach out — happy to connect.</p>
+      <div className="contact-grid">
+        {contacts.map((contact) => (
+          <a
+            key={contact.id}
+            className="contact-card"
+            href={contact.href}
+            target={contact.href.startsWith('http') ? '_blank' : undefined}
+            rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
+          >
+            <span className="contact-icon">{contact.icon}</span>
+            <span>
+              <span className="contact-label">{contact.label}</span>
+              <span className="contact-value">{contact.value}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
 }
-export default Contactme
+
+export default Contactme;
